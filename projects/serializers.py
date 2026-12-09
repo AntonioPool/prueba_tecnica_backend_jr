@@ -40,7 +40,22 @@ class ProjectSerializer(serializers.ModelSerializer):
                 raise serializers.ValidationError({
                     "end_date": "Hay tareas con fecha límite posterior a esta fecha de finalización."
                 })
-        return attrs   
+        return attrs
+
+    def validate_end_date(self, value):
+        if value is None:
+            return value
+
+        if self.instance is None:
+            reference_date = timezone.localdate()
+        else:
+            reference_date = timezone.localdate(self.instance.created_at)
+
+        if value < reference_date:
+            raise serializers.ValidationError(
+                "La fecha de finalización no puede ser anterior a la fecha de creación del proyecto"
+            )
+        return value   
 
 
 class TaskSerializer(serializers.ModelSerializer):
