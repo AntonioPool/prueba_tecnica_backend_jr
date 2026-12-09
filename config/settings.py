@@ -49,7 +49,7 @@ REST_FRAMEWORK = {
 }
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "API de Proyectos y Tareas",
+    "TITLE": "Gestor de Proyectos",
     "DESCRIPTION": "API REST para administrar proyectos y sus tareas.",
     "VERSION": "1.0.0",
 }

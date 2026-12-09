@@ -17,6 +17,7 @@ from .filters import TaskFilter
 VALIDATION_ERROR = OpenApiResponse(description="Datos inválidos. El cuerpo indica el error de cada campo")
 NOT_FOUND = OpenApiResponse(description="Recurso inexistente")
 
+#Viewset de proyectos
 @extend_schema(tags=["Proyectos"])
 @extend_schema_view(
     list=extend_schema(summary="Consultar proyectos"),
@@ -64,9 +65,13 @@ class ProjectViewSet(viewsets.ModelViewSet):
         return Response(serializer.data)
 
 
+#Viewset de tareas
 @extend_schema(tags=["Tareas"])
 @extend_schema_view(
-    list=extend_schema(summary="Consultar tareas"),
+    list=extend_schema(
+        summary="Consultar tareas",
+        responses={200: TaskSerializer(many=True), 400: VALIDATION_ERROR}
+    ),
     retrieve=extend_schema(
         summary="Consultar una tarea",
         responses={200: TaskSerializer, 404: NOT_FOUND}

@@ -4,6 +4,7 @@ from rest_framework import serializers
 from .models import Project, Task
 
 
+#Serializer proyectos
 class ProjectSerializer(serializers.ModelSerializer):
     class Meta:
         model = Project
@@ -58,6 +59,7 @@ class ProjectSerializer(serializers.ModelSerializer):
         return value   
 
 
+#Serializer Tareas
 class TaskSerializer(serializers.ModelSerializer):
     class Meta:
         model = Task
