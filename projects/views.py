@@ -1,6 +1,7 @@
 from rest_framework import viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
+from rest_framework.exceptions import ValidationError
 from django_filters.rest_framework import DjangoFilterBackend
 
 from .models import Project, Task
@@ -13,10 +14,12 @@ class ProjectViewSet(viewsets.ModelViewSet):
     serializer_class = ProjectSerializer
 
     @action(detail=True, methods=["get"])
-    def tasks(self, request, pk= None):
+    def tasks(self, request, pk=None):
         project = self.get_object()
-        tasks = TaskFilter(request.query_params, queryset=project.tasks.all()).qs
-        serializer = TaskSerializer(tasks, many= True)
+        task_filter = TaskFilter(request.query_params, queryset=project.tasks.all())
+        if not task_filter.is_valid():
+            raise ValidationError(task_filter.errors)
+        serializer = TaskSerializer(task_filter.qs, many=True)
         return Response(serializer.data)
 
 
