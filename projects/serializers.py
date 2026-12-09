@@ -1,7 +1,7 @@
 from django.utils import timezone
 from rest_framework import serializers
 
-from .models import Project, Task
+from .models import Project, Status, Task
 
 
 #Serializer proyectos
@@ -96,7 +96,7 @@ class TaskSerializer(serializers.ModelSerializer):
 
     def _validate_initial_status(self, attrs):
         status = attrs.get("status")
-        if self.instance is None and status and status != Task.Status.PENDING:
+        if self.instance is None and status and status != Status.PENDING:
             raise serializers.ValidationError({
                 "status": "Una tarea nueva debe iniciar en estado 'Pendiente'."
             })

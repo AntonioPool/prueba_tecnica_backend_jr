@@ -5,7 +5,7 @@ from django.utils import timezone
 from rest_framework import status
 from rest_framework.test import APITestCase
 
-from projects.models import Project, Task
+from projects.models import Project, Status, Task
 
 
 class ProjectAPITests(APITestCase):
@@ -28,7 +28,7 @@ class ProjectAPITests(APITestCase):
         response = self.client.post(self.list_url, payload, format="json")
 
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
-        self.assertEqual(response.data["status"], Project.Status.PENDING)
+        self.assertEqual(response.data["status"], Status.PENDING)
         self.assertTrue(Project.objects.filter(name="Proyecto nuevo").exists())
 
     def test_create_project_without_name_returns_400(self):

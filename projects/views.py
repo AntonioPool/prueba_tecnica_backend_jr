@@ -10,7 +10,7 @@ from drf_spectacular.utils import (
     extend_schema_view
 )
 
-from .models import Project, Task
+from .models import Project, Status, Task
 from .serializers import ProjectSerializer, TaskSerializer
 from .filters import TaskFilter
 
@@ -50,7 +50,7 @@ class ProjectViewSet(viewsets.ModelViewSet):
     @extend_schema(
             summary="Consultar las tareas de un proyecto",
             parameters=[
-                OpenApiParameter("status", str, enum=Task.Status.values, description="Filtra por estados"),
+                OpenApiParameter("status", str, enum=Status.values, description="Filtra por estados"),
                 OpenApiParameter("priority", str, enum=Task.Priority.values, description="Filtra por prioridad")
             ],
             responses={200: TaskSerializer(many=True), 400: VALIDATION_ERROR, 404: NOT_FOUND}

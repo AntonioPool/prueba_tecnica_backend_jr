@@ -1,13 +1,14 @@
 from django.db import models
 
 
+class Status(models.TextChoices):
+    PENDING = "pending", "Pendiente"
+    IN_PROGRESS = "in_progress", "En progreso"
+    COMPLETED = "completed", "Completado"
+
+
 #Modelo proyecto
 class Project(models.Model):
-    class Status(models.TextChoices):
-        PENDING = "pending", "Pendiente"
-        IN_PROGRESS = "in_progress", "En progreso"
-        COMPLETED = "completed", "Completado"
-
     name = models.CharField(max_length=100)
     description = models.TextField(blank=True)
     start_date = models.DateField()
@@ -28,11 +29,6 @@ class Project(models.Model):
 
 #Modelo tareas
 class Task(models.Model):
-    class Status(models.TextChoices):
-        PENDING = "pending", "Pendiente"
-        IN_PROGRESS = "in_progress", "En progreso"
-        COMPLETED = "completed", "Completada"
-
     class Priority(models.TextChoices):
         LOW = "low", "Baja"
         MEDIUM = "medium", "Media"

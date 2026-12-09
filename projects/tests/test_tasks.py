@@ -5,7 +5,7 @@ from django.utils import timezone
 from rest_framework import status
 from rest_framework.test import APITestCase
 
-from projects.models import Project, Task
+from projects.models import Project, Status, Task
 
 
 class TaskAPITests(APITestCase):
@@ -24,13 +24,13 @@ class TaskAPITests(APITestCase):
         )
 
         self.high_pending = self._create_task(
-            self.project, "Alta pendiente", Task.Priority.HIGH, Task.Status.PENDING
+            self.project, "Alta pendiente", Task.Priority.HIGH, Status.PENDING
         )
         self.low_in_progress = self._create_task(
-            self.project, "Baja en progreso", Task.Priority.LOW, Task.Status.IN_PROGRESS
+            self.project, "Baja en progreso", Task.Priority.LOW, Status.IN_PROGRESS
         )
         self.other_project_task = self._create_task(
-            self.other_project, "De otro proyecto", Task.Priority.HIGH, Task.Status.PENDING
+            self.other_project, "De otro proyecto", Task.Priority.HIGH, Status.PENDING
         )
 
         self.list_url = reverse("task-list")
@@ -63,7 +63,7 @@ class TaskAPITests(APITestCase):
         response = self.client.post(self.list_url, self._task_payload(), format="json")
 
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
-        self.assertEqual(response.data["status"], Task.Status.PENDING)
+        self.assertEqual(response.data["status"], Status.PENDING)
         self.assertTrue(Task.objects.filter(title="Tarea de prueba").exists())
 
     def test_create_task_without_title_returns_400(self):
@@ -138,7 +138,7 @@ class TaskAPITests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.high_pending.refresh_from_db()
-        self.assertEqual(self.high_pending.status, Task.Status.COMPLETED)
+        self.assertEqual(self.high_pending.status, Status.COMPLETED)
 
     def test_update_nonexistent_task_returns_404(self):
         url = reverse("task-detail", args=[999999])
